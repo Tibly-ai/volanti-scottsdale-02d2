@@ -448,3 +448,27 @@ h1,h2,h3,.v-header__word,.v-brands__word,.v-feature__price{font-family:var(--v-d
   .v-capacity h3{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.v-banner--events{background-image:url("https://br-winter-boat-ajcnusyq.storage.c-3.us-east-2.aws.neon.tech/tibly-site-media/sites/6f0e229c-3b4d-4111-82c9-686d3afee875/eea93c0e25d2a59458d489c920004409.jpg")}}
+/* Events page — venue cards replacing the capacity strip (client brief, Dec 2026) */
+.v-spaces{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px;align-items:start}
+.v-space{display:block;text-align:center;text-decoration:none}
+.v-space__img{display:block;overflow:hidden;background:#2a2622}
+.v-space__img img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s ease}
+.v-space:hover .v-space__img img,.v-space:focus-visible .v-space__img img{transform:scale(1.04)}
+.v-space h3{margin-top:18px;font-family:var(--v-display);font-weight:400;font-size:19px;letter-spacing:.05em;text-transform:uppercase;line-height:1.25}
+.v-space p{margin-top:8px;font-family:var(--v-sans);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.v-split__media--square img{aspect-ratio:1}
+.v-subnav .v-tabs__bar a{padding-left:13px;padding-right:13px}
+.v-section--venues > .v-wrap > .v-venue:first-child{margin-top:0}
+@media (prefers-reduced-motion:reduce){.v-space__img img{transition:none}}
+@media (max-width:1080px){
+  .v-spaces{grid-template-columns:repeat(6,1fr);gap:28px 20px}
+  .v-space{grid-column:span 2}
+  .v-space:nth-child(4){grid-column:2 / span 2}
+}
+@media (max-width:600px){
+  .v-spaces{grid-template-columns:repeat(4,1fr);gap:26px 14px;margin-top:40px}
+  .v-space:nth-child(4){grid-column:span 2}
+  .v-space:nth-child(5){grid-column:2 / span 2}
+  .v-space h3{font-size:16px;margin-top:14px}
+  .v-space p{font-size:11px;letter-spacing:.12em}
+}
