@@ -491,6 +491,8 @@ h1,h2,h3,.v-header__word,.v-brands__word,.v-feature__price{font-family:var(--v-d
 .v-post__body figcaption{margin-top:12px;font-size:13px;line-height:1.5;text-align:center;opacity:.8}
 .v-post__video{max-width:400px;margin:40px auto}
 .v-post__video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+.v-post__video--wide{max-width:none}
+.v-post__video--wide video{aspect-ratio:3/2}
 .v-post__pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0}
 .v-post__pair figure{margin:0}
 .v-post__pair img{aspect-ratio:3/4;object-fit:cover}
