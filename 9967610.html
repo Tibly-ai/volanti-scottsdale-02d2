@@ -152,20 +152,12 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
   });
 })();
 </script>
-<div class="v-promo" id="v-promo" role="dialog" aria-modal="true" aria-labelledby="v-promo-title" hidden>
+<div class="v-promo" id="v-promo" role="dialog" aria-modal="true" aria-label="Holiday gift card offer" hidden>
   <div class="v-promo__backdrop" data-promo-close></div>
   <div class="v-promo__card" tabindex="-1">
     <button type="button" class="v-promo__close" data-promo-close aria-label="Close">&times;</button>
-    <div class="v-promo__inner">
-      <p class="v-promo__kicker">Holiday Gift Cards</p>
-      <h2 class="v-promo__title" id="v-promo-title">Black Friday Special</h2>
-      <p class="v-promo__sub">Buy a Volanti gift card and we&rsquo;ll add a bonus on top &mdash; for you, or for whoever you&rsquo;re treating.</p>
-      <ul class="v-promo__tiers">
-        <li><span class="v-promo__buy">Buy <b>$100</b></span><span class="v-promo__get">Get <b>$20</b></span></li>
-        <li><span class="v-promo__buy">Buy <b>$200</b></span><span class="v-promo__get">Get <b>$50</b></span></li>
-        <li><span class="v-promo__buy">Buy <b>$300</b></span><span class="v-promo__get">Get <b>$100</b></span></li>
-      </ul>
-      <p class="v-promo__when">Now through Cyber Monday &middot; November 30</p>
+    <a class="v-promo__art" href="https://www.toasttab.com/volanti-15000-n-airport-dr/giftcards" target="_blank" rel="noopener" data-promo-cta><img data-src="https://br-winter-boat-ajcnusyq.storage.c-3.us-east-2.aws.neon.tech/tibly-site-media/sites/6f0e229c-3b4d-4111-82c9-686d3afee875/31a8737e1d5505e846b345a96f229bed.jpg" alt="Holiday gift card offer: buy $100, get $20. Get a $20 bonus card for every $100 in gift cards. Now through December 31st. Purchase online or in person. Cannot redeem on same date as purchase. Volanti Scottsdale Airport." width="1000" height="1250"></a>
+    <div class="v-promo__actions">
       <a class="v-btn v-promo__cta" href="https://www.toasttab.com/volanti-15000-n-airport-dr/giftcards" target="_blank" rel="noopener" data-promo-cta>Buy Gift Cards</a>
       <button type="button" class="v-promo__later" data-promo-close>No thanks</button>
     </div>
@@ -175,42 +167,27 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
 .v-promo{position:fixed;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;padding:16px}
 .v-promo[hidden]{display:none}
 .v-promo__backdrop{position:absolute;inset:0;background:rgba(36,36,35,.66)}
-.v-promo__card{outline:none;position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--v-bg,#f3f0ec);color:var(--v-ink,#35302d);padding:8px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.v-promo__inner{border:1px solid var(--v-ink,#35302d);padding:44px 40px 36px;text-align:center}
-.v-promo__close{position:absolute;top:14px;right:14px;z-index:2;width:36px;height:36px;border:0;background:none;color:var(--v-ink,#35302d);font-size:30px;line-height:36px;cursor:pointer;font-family:var(--v-sans)}
+.v-promo__card{outline:none;position:relative;width:min(440px,100%,max(260px,calc((100vh - 170px)*.8)));max-height:calc(100vh - 32px);overflow:auto;background:#f1f0ec;color:#112548;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.v-promo__art{display:block}
+.v-promo__art img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.v-promo__close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border:0;background:none;color:#112548;font-size:30px;line-height:40px;cursor:pointer;font-family:var(--v-sans)}
 .v-promo__close:hover{opacity:.6}
-.v-promo__close:focus-visible,.v-promo__cta:focus-visible,.v-promo__later:focus-visible{outline:2px solid var(--v-btn,#3f4c38);outline-offset:3px}
-.v-promo__kicker{margin:0;font-family:var(--v-sans);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--v-btn,#3f4c38)}
-.v-promo__title{margin:14px 0 0;font-family:var(--v-display);font-weight:400;font-size:40px;line-height:1.1;text-transform:uppercase;letter-spacing:.04em}
-.v-promo__sub{margin:16px auto 0;max-width:420px;font-size:15px;line-height:1.6}
-.v-promo__tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 0;padding:0;list-style:none}
-.v-promo__tiers li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 16px;border:1px solid var(--v-rule,rgba(53,48,45,.18))}
-.v-promo__buy{font-family:var(--v-sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.v-promo__buy b{display:block;margin-top:6px;font-family:var(--v-display);font-weight:400;font-size:30px;line-height:1;letter-spacing:0}
-.v-promo__get{margin-top:6px;padding-top:10px;border-top:1px solid var(--v-rule,rgba(53,48,45,.18));width:100%;font-family:var(--v-sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--v-btn,#3f4c38)}
-.v-promo__get b{display:block;margin-top:4px;font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.02em}
-.v-promo__when{margin:24px 0 0;font-family:var(--v-sans);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.v-promo .v-promo__cta{display:inline-block;margin-top:22px;padding:14px 32px}
-.v-promo__later{display:block;margin:16px auto 0;border:0;background:none;color:var(--v-ink,#35302d);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
+.v-promo__close:focus-visible,.v-promo__art:focus-visible,.v-promo__cta:focus-visible,.v-promo__later:focus-visible{outline:2px solid #112548;outline-offset:3px}
+.v-promo__actions{padding:4px 24px 24px;text-align:center}
+.v-promo .v-promo__cta{display:block;margin-top:0;padding:14px 24px;background:#112548;border-color:#112548;color:#f1f0ec}
+.v-promo .v-promo__cta:hover{background:#1c3566;border-color:#1c3566}
+.v-promo__later{display:block;margin:14px auto 0;border:0;background:none;color:#112548;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
 .v-promo__later:hover{opacity:1}
 @media (max-width:560px){
   .v-promo{padding:12px}
   .v-promo__card{max-height:calc(100vh - 24px)}
-  .v-promo__inner{padding:40px 20px 28px}
-  .v-promo__title{font-size:30px}
-  .v-promo__sub{font-size:14px}
-  .v-promo__tiers{grid-template-columns:1fr;gap:10px;margin-top:22px}
-  .v-promo__tiers li{flex-direction:row;justify-content:space-between;align-items:center;padding:12px 16px}
-  .v-promo__buy,.v-promo__get{display:flex;align-items:baseline;gap:8px;margin:0;padding:0;border:0;width:auto}
-  .v-promo__buy b{margin:0;font-size:26px}
-  .v-promo__get b{margin:0;font-size:20px}
-  .v-promo .v-promo__cta{display:block;margin-top:18px}
+  .v-promo__actions{padding:4px 18px 20px}
 }
 </style>
 <script>
 (function(){
-  var ENDS=Date.parse("2026-12-01T00:00:00-07:00");
-  var KEY="volanti_bf_giftcards_2026";
+  var ENDS=Date.parse("2027-01-01T00:00:00-07:00");
+  var KEY="volanti_holiday_giftcards_2026";
   var el=document.getElementById("v-promo");
   if(!el){return;}
   if(!(Date.now()<ENDS)){el.parentNode.removeChild(el);return;}
@@ -230,15 +207,24 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
   function onKey(e){if(e.key==="Escape"){close();}}
   var closers=el.querySelectorAll("[data-promo-close]");
   for(var j=0;j<closers.length;j++){closers[j].addEventListener("click",close);}
-  var cta=el.querySelector("[data-promo-cta]");
-  if(cta){cta.addEventListener("click",function(){remember();el.hidden=true;});}
-  setTimeout(function(){
+  var ctas=el.querySelectorAll("[data-promo-cta]");
+  for(var k=0;k<ctas.length;k++){ctas[k].addEventListener("click",function(){remember();el.hidden=true;document.removeEventListener("keydown",onKey);});}
+  var artReady=false,delayDone=false,shown=false;
+  function show(){
+    if(shown||!artReady||!delayDone){return;}
     if(!(Date.now()<ENDS)){return;}
+    shown=true;
     el.hidden=false;
     document.addEventListener("keydown",onKey);
     var c=el.querySelector(".v-promo__card");
     if(c){try{c.focus({preventScroll:true});}catch(e){c.focus();}}
-  },900);
+  }
+  var img=el.querySelector("img[data-src]");
+  if(img){
+    img.onload=img.onerror=function(){artReady=true;show();};
+    img.src=img.getAttribute("data-src");
+  }else{artReady=true;}
+  setTimeout(function(){delayDone=true;show();},900);
 })();
 </script>
 
