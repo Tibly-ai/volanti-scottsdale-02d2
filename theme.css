@@ -468,6 +468,7 @@ h1,h2,h3,.v-header__word,.v-brands__word,.v-feature__price{font-family:var(--v-d
 }
 .v-split__media--square img{aspect-ratio:1}
 .v-subnav .v-tabs__bar a{padding-left:13px;padding-right:13px}
+.v-menus .v-tabs__bar label{padding-left:13px;padding-right:13px}
 .v-section--venues > .v-wrap > .v-venue:first-child{margin-top:0}
 @media (prefers-reduced-motion:reduce){.v-space,.v-space__img img,.v-space__cta,.v-space__cta span{transition:none}.v-space:hover{transform:none}}
 @media (max-width:1080px){
