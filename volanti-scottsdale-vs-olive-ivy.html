@@ -339,14 +339,26 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
   });
 })();
 </script>
-<div class="v-promo" id="v-promo" role="dialog" aria-modal="true" aria-label="Holiday gift card offer" hidden>
+<div class="v-promo" id="v-promo" role="dialog" aria-modal="true" aria-label="Holiday hours and gift card offer" hidden>
   <div class="v-promo__backdrop" data-promo-close></div>
   <div class="v-promo__card" tabindex="-1">
     <button type="button" class="v-promo__close" data-promo-close aria-label="Close">&times;</button>
+    <div class="v-promo__hours">
+      <h2>Holiday Hours</h2>
+      <ul>
+        <li data-until="2026-12-25T00:00:00-07:00"><span>Christmas Eve<small>Dec 24</small></span><b>Closed</b></li>
+        <li data-until="2026-12-26T00:00:00-07:00"><span>Christmas<small>Dec 25</small></span><b>Closed</b></li>
+        <li data-until="2027-01-01T00:00:00-07:00"><span>New Year&rsquo;s Eve Lunch<small>Dec 31</small></span><b>11 AM &ndash; 3 PM</b></li>
+        <li data-until="2027-01-01T00:00:00-07:00"><span>New Year&rsquo;s Eve Dinner<small>Dec 31</small></span><b>4 PM</b></li>
+        <li data-until="2027-01-02T00:00:00-07:00"><span>New Year&rsquo;s Day<small>Jan 1</small></span><b>Closed</b></li>
+      </ul>
+    </div>
+    <div class="v-promo__gift">
     <a class="v-promo__art" href="https://www.toasttab.com/volanti-15000-n-airport-dr/giftcards" target="_blank" rel="noopener" data-promo-cta><img data-src="https://br-winter-boat-ajcnusyq.storage.c-3.us-east-2.aws.neon.tech/tibly-site-media/sites/6f0e229c-3b4d-4111-82c9-686d3afee875/31a8737e1d5505e846b345a96f229bed.jpg" alt="Holiday gift card offer: buy $100, get $20. Get a $20 bonus card for every $100 in gift cards. Now through December 31st. Purchase online or in person. Cannot redeem on same date as purchase. Volanti Scottsdale Airport." width="1000" height="1250"></a>
     <div class="v-promo__actions">
       <a class="v-btn v-promo__cta" href="https://www.toasttab.com/volanti-15000-n-airport-dr/giftcards" target="_blank" rel="noopener" data-promo-cta>Buy Gift Cards</a>
       <button type="button" class="v-promo__later" data-promo-close>No thanks</button>
+    </div>
     </div>
   </div>
 </div>
@@ -365,6 +377,22 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
 .v-promo .v-promo__cta:hover{background:#1c3566;border-color:#1c3566}
 .v-promo__later{display:block;margin:14px auto 0;border:0;background:none;color:#112548;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
 .v-promo__later:hover{opacity:1}
+.v-promo__hours{background:#112548;color:#f1f0ec;padding:22px 24px 18px;font-family:var(--v-sans)}
+.v-promo__hours h2{margin:0 0 10px;padding-right:36px;font-family:var(--v-sans);font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.25;color:inherit}
+.v-promo__hours ul{list-style:none;margin:0;padding:0}
+.v-promo__hours li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-top:1px solid rgba(241,240,236,.25);font-size:14px;line-height:1.4}
+.v-promo__hours li[hidden]{display:none}
+.v-promo__hours small{margin-left:8px;font-size:12px;opacity:.75;white-space:nowrap}
+.v-promo__hours b{font-weight:700;text-transform:uppercase;white-space:nowrap}
+.v-promo__close{color:#f1f0ec}
+@media (min-width:860px){
+  .v-promo__card{display:grid;grid-template-columns:350px min(440px,max(260px,calc((100vh - 170px)*.8)));width:auto}
+  .v-promo__hours{display:flex;flex-direction:column;justify-content:center;padding:40px 32px}
+  .v-promo__hours h2{padding-right:0;margin-bottom:20px;font-size:28px}
+  .v-promo__hours li{padding:14px 0;font-size:15px}
+  .v-promo__hours small{display:block;margin:2px 0 0;font-size:13px}
+  .v-promo__close{color:#112548}
+}
 @media (max-width:560px){
   .v-promo{padding:12px}
   .v-promo__card{max-height:calc(100vh - 24px)}
@@ -374,7 +402,7 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
 <script>
 (function(){
   var ENDS=Date.parse("2027-01-01T00:00:00-07:00");
-  var KEY="volanti_holiday_giftcards_2026";
+  var KEY="volanti_holiday_hours_2026";
   var el=document.getElementById("v-promo");
   if(!el){return;}
   if(!(Date.now()<ENDS)){el.parentNode.removeChild(el);return;}
@@ -382,6 +410,8 @@ body:has([data-tibly-badge]) .v-cookie{padding-right:180px}
   try{dismissed=localStorage.getItem(KEY)==="dismissed";}catch(e){}
   if(!dismissed&&document.cookie.indexOf(KEY+"=dismissed")!==-1){dismissed=true;}
   if(dismissed){el.parentNode.removeChild(el);return;}
+  var rows=el.querySelectorAll("[data-until]");
+  for(var r=0;r<rows.length;r++){if(Date.now()>=Date.parse(rows[r].getAttribute("data-until"))){rows[r].hidden=true;}}
   function remember(){
     try{localStorage.setItem(KEY,"dismissed");}catch(e){}
     document.cookie=KEY+"=dismissed; max-age=5184000; path=/; SameSite=Lax";
