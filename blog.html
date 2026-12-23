@@ -51,6 +51,34 @@
     <label class="v-burger" for="v-nav-toggle" aria-label="Open menu"><span></span><span></span></label>
   </div>
 </header>
+<section class="v-hol" id="v-hol" aria-label="Holiday hours">
+  <div class="v-hol__inner">
+    <p class="v-hol__title">Holiday Hours</p>
+    <ul class="v-hol__list">
+      <li data-until="2026-12-25T00:00:00-07:00"><span>Christmas Eve</span> <b>Closed</b></li>
+      <li data-until="2026-12-26T00:00:00-07:00"><span>Christmas</span> <b>Closed</b></li>
+      <li data-until="2027-01-01T00:00:00-07:00"><span>New Year&rsquo;s Eve Lunch</span> <b>11 AM &ndash; 3 PM</b></li>
+      <li data-until="2027-01-01T00:00:00-07:00"><span>New Year&rsquo;s Eve Dinner</span> <b>4 PM</b></li>
+      <li data-until="2027-01-02T00:00:00-07:00"><span>New Year&rsquo;s Day</span> <b>Closed</b></li>
+    </ul>
+  </div>
+  <style>
+    .v-hol{background:var(--v-btn);color:var(--v-bg);font-family:var(--v-sans);font-size:14px;line-height:1.5}
+    .v-hol__inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 26px;min-height:54px;padding:12px 24px}
+    .v-hol__title{margin:0;font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+    .v-hol__list{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:0;padding:0;list-style:none}
+    .v-hol__list li{white-space:nowrap}
+    .v-hol__list li[hidden]{display:none}
+    .v-hol__list b{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-left:5px}
+    @media (min-width:1081px){body:has(.v-hol) .v-hero{height:min(827px,calc(100vh - 73px - 54px))}}
+    @media (max-width:860px){
+      .v-hol__inner{flex-direction:column;gap:8px;padding:16px 24px}
+      .v-hol__list{display:block;width:100%;max-width:330px}
+      .v-hol__list li{display:flex;justify-content:space-between;gap:16px;padding:2px 0}
+    }
+  </style>
+  <script>(function(){var el=document.getElementById("v-hol");if(!el){return;}var li=el.querySelectorAll("[data-until]"),left=0;for(var i=0;i<li.length;i++){if(Date.now()>=Date.parse(li[i].getAttribute("data-until"))){li[i].hidden=true;}else{left++;}}if(!left){el.parentNode.removeChild(el);}})();</script>
+</section>
 <!-- /block:header --><!-- /block:sec-1 --><!-- block:sec-2 --><section class="v-banner v-banner--short" aria-label="Blog">
   <div class="v-banner__deco" aria-hidden="true"><img src="https://br-winter-boat-ajcnusyq.storage.c-3.us-east-2.aws.neon.tech/tibly-site-media/sites/6f0e229c-3b4d-4111-82c9-686d3afee875/44751bacd7902a40f271d026bd958233.webp" alt="" width="140" height="140"></div>
   <div class="v-banner__inner">
